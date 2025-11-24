@@ -41,8 +41,12 @@ public class Player : MonoBehaviour
     void Update()
     {
         movHor = Input.GetAxisRaw("Horizontal");
+        isMoving = (movHor != 0);
         isGrounded = Physics2D.CircleCast(transform.position, radius, Vector3.down, groundRayDist, groundlayer);
+        if (Input.GetKeyDown(KeyCode.Space))
+            jump();
 
+        flip(movHor);
 
     }
     public void jump()
@@ -52,6 +56,19 @@ public class Player : MonoBehaviour
         rb.linearVelocity = Vector2.up * jumpForce;
 
     }
+    void flip(float _xValue)
+    {
+        Vector3 theScale = transform.localScale;
+
+        if (_xValue < 0)
+            theScale.x = Mathf.Abs(theScale.x) * -1;
+        else
+            if (_xValue > 0)
+            theScale.x = Mathf.Abs(theScale.x);
+
+        transform.localScale = theScale;
+    }
+
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(movHor * speed, rb.linearVelocity.y);
