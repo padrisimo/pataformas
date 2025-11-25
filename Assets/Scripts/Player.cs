@@ -33,7 +33,7 @@ public class Player : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        anim = GetComponent<Animator>();
+        anim = GetComponentInChildren<Animator>();
         spr = GetComponent<SpriteRenderer>();
     }
 
@@ -45,6 +45,9 @@ public class Player : MonoBehaviour
         isGrounded = Physics2D.CircleCast(transform.position, radius, Vector3.down, groundRayDist, groundlayer);
         if (Input.GetKeyDown(KeyCode.Space))
             jump();
+
+        anim.SetBool("IsMoving", isMoving);
+        anim.SetBool("IsGrounded", isGrounded);
 
         flip(movHor);
 
